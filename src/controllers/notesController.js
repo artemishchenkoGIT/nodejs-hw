@@ -29,7 +29,7 @@ export const deleteNote = async (req, res) => {
   const note = await Note.findOneAndDelete({ _id: noteId });
 
   if (!note) {
-    throw createHttpError(404, 'Note is not found');
+    throw createHttpError(404, 'Note not found');
   }
 
   res.status(200).json(note);
